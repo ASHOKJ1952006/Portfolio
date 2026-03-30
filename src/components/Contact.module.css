@@ -1,0 +1,111 @@
+.contact {
+  padding: 140px 0 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,168,83,.06), transparent 70%);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+}
+
+.heading {
+  font-size: clamp(52px, 8vw, 100px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  margin-bottom: 32px;
+}
+
+.outline {
+  display: block;
+  -webkit-text-stroke: 1.5px var(--gold);
+  color: transparent;
+}
+
+.sub {
+  font-size: 15px;
+  color: var(--dim);
+  max-width: 500px;
+  margin: 0 auto 56px;
+  line-height: 1.8;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 80px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  transition: all 0.3s;
+  cursor: none;
+}
+
+.link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,83,.04);
+  transform: translateY(-3px);
+}
+
+.linkIcon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid rgba(255,255,255,.04);
+  padding: 28px 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ft {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.highlight { color: var(--gold); }
+
+@media (max-width: 768px) {
+  .contact      { padding: 80px 0 0; }
+  .heading      { font-size: clamp(44px, 12vw, 72px); }
+  .footerInner  { flex-direction: column; gap: 12px; text-align: center; }
+}

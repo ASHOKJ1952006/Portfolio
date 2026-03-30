@@ -1,0 +1,70 @@
+.skills {
+  padding: 140px 0;
+  background: linear-gradient(180deg, transparent, rgba(212,168,83,.02), transparent);
+}
+
+.marqueeWrap {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
+}
+
+/* Fade edges */
+.marqueeWrap::before,
+.marqueeWrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 160px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marqueeWrap::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg), transparent);
+}
+.marqueeWrap::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--bg), transparent);
+}
+
+.rowWrap {
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.reverse {
+  animation: marquee2 28s linear infinite;
+}
+
+.pill {
+  padding: 14px 28px;
+  border: 1px solid rgba(255,255,255,.06);
+  font-size: 12px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  transition: all .3s;
+  margin-right: 2px;
+  cursor: none;
+  display: block;
+}
+.pill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(212,168,83,.05);
+}
+
+.hot {
+  color: var(--gold);
+  border-color: rgba(212,168,83,.3);
+}

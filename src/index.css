@@ -1,0 +1,169 @@
+/* ── RESET & ROOT ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:     #030712;
+  --bg2:    #060e1e;
+  --gold:   #d4a853;
+  --gold2:  #f0c878;
+  --gold3:  #fff3d4;
+  --blue:   #1a6cf5;
+  --cyan:   #00d4ff;
+  --white:  #f8f8f8;
+  --dim:    #8a8a9a;
+  --border: rgba(212,168,83,0.15);
+  --font-display: 'Syne', sans-serif;
+  --font-mono:    'Syne Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── SELECTION ───────────────────────────────────────────── */
+::selection { background: rgba(212,168,83,0.3); color: var(--white); }
+
+/* ── SECTION BASE ─────────────────────────────────────────── */
+section { position: relative; z-index: 10; }
+
+/* ── UTILITY ─────────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+/* ── SECTION LABEL / TITLE ───────────────────────────────── */
+.s-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.s-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.s-title {
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 64px;
+}
+.s-title span {
+  -webkit-text-stroke: 1px var(--gold);
+  color: transparent;
+}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────── */
+.sr {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.sr.in { opacity: 1; transform: translateY(0); }
+.sr.d1 { transition-delay: 0.1s; }
+.sr.d2 { transition-delay: 0.2s; }
+.sr.d3 { transition-delay: 0.3s; }
+.sr.d4 { transition-delay: 0.4s; }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn-gold {
+  background: var(--gold);
+  color: #000;
+  padding: 16px 36px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s;
+  display: inline-block;
+  cursor: none;
+}
+.btn-gold:hover { background: var(--gold2); transform: translateY(-3px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  padding: 15px 36px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: none;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── KEYFRAMES ────────────────────────────────────────────── */
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%       { transform: scale(1.2); opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee2 {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  50%       { opacity: 0.4; transform: scaleY(0.6); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .s-title { margin-bottom: 40px; }
+}
