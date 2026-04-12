@@ -15,7 +15,7 @@ export const personal = {
   location:   'Tamil Nadu, India',
   cgpa:       '7.8',
   // Replace with your actual photo path after adding it to src/assets/
-  photo:      "/src/assets/image.jpg", // e.g. '/src/assets/ashok.jpg'
+  photo:      "/image.jpg", // e.g. '/src/assets/ashok.jpg'
   bio: [
     "Software developer with a strong foundation in C, Java, and modern JavaScript, focused on building reliable, user-centric web applications. Currently pursuing BE in Computer Science & Engineering at Kongu Engineering College, Erode (2023–2027).",
     "Hands-on with React, Node.js, Spring Boot, and both MongoDB & MySQL. Experienced in turning UX wireframes into accessible, production-ready interfaces — collaborating across teams to deliver iterative improvements.",
