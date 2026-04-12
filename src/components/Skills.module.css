@@ -1,70 +1,210 @@
+/* ══════════════════════════════════════════
+   SKILLS SECTION
+══════════════════════════════════════════ */
 .skills {
   padding: 140px 0;
-  background: linear-gradient(180deg, transparent, rgba(212,168,83,.02), transparent);
-}
-
-.marqueeWrap {
   position: relative;
+  z-index: 10;
   overflow: hidden;
-  margin-top: 0;
 }
 
-/* Fade edges */
-.marqueeWrap::before,
-.marqueeWrap::after {
+/* Subtle section bg so particles don't bleed through */
+.skills::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%,
+      rgba(212,168,83,.05) 0%,
+      rgba(26,108,245,.03) 50%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+/* Frosted strip behind the marquee rows */
+.marqueeBackdrop {
+  position: relative;
+  margin-top: 16px;
+  padding: 40px 0;
+  background: rgba(3,7,18,0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(212,168,83,.1);
+  border-bottom: 1px solid rgba(212,168,83,.1);
+}
+
+/* ── Fade edge masks ── */
+.marqueeBackdrop::before,
+.marqueeBackdrop::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 160px;
-  z-index: 2;
+  width: 220px;
+  z-index: 3;
   pointer-events: none;
 }
-.marqueeWrap::before {
+.marqueeBackdrop::before {
   left: 0;
-  background: linear-gradient(90deg, var(--bg), transparent);
+  background: linear-gradient(90deg, rgba(3,7,18,1) 0%, transparent 100%);
 }
-.marqueeWrap::after {
+.marqueeBackdrop::after {
   right: 0;
-  background: linear-gradient(-90deg, var(--bg), transparent);
+  background: linear-gradient(-90deg, rgba(3,7,18,1) 0%, transparent 100%);
 }
 
+/* ══════════════════════════════════════════
+   MARQUEE ROW
+══════════════════════════════════════════ */
 .rowWrap {
   overflow: hidden;
-  margin-bottom: 2px;
+  margin-bottom: 14px;
 }
+.rowWrap:last-child { margin-bottom: 0; }
 
 .track {
   display: flex;
   width: max-content;
-  animation: marquee 22s linear infinite;
+  animation: marquee 30s linear infinite;
 }
 
 .reverse {
-  animation: marquee2 28s linear infinite;
+  animation: marqueeReverse 38s linear infinite;
 }
 
+/* Pause on hover */
+.marqueeBackdrop:hover .track {
+  animation-play-state: paused;
+}
+
+/* ══════════════════════════════════════════
+   PILL
+══════════════════════════════════════════ */
 .pill {
-  padding: 14px 28px;
-  border: 1px solid rgba(255,255,255,.06);
-  font-size: 12px;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--dim);
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  margin-right: 10px;
+  border: 1px solid rgba(212,168,83,.18);
+  background: rgba(255,255,255,.025);
   font-family: var(--font-mono);
-  transition: all .3s;
-  margin-right: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(248,248,248,.75);
+  white-space: nowrap;
   cursor: none;
-  display: block;
-}
-.pill:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(212,168,83,.05);
+  transition: background .3s, border-color .3s, color .3s;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
 }
 
+/* Shimmer sweep on hover */
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212,168,83,.12) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  transition: transform .5s ease;
+}
+.pill:hover::before { transform: translateX(100%); }
+
+.pill:hover {
+  border-color: rgba(212,168,83,.5);
+  color: var(--gold);
+  background: rgba(212,168,83,.07);
+}
+
+/* ── Hot pill — primary accent ── */
 .hot {
   color: var(--gold);
-  border-color: rgba(212,168,83,.3);
+  border-color: rgba(212,168,83,.4);
+  background: rgba(212,168,83,.06);
+}
+
+/* Dot indicator for hot pills */
+.hot::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+  flex-shrink: 0;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* ══════════════════════════════════════════
+   KEYFRAMES
+══════════════════════════════════════════ */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeReverse {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.7); }
+}
+
+/* ══════════════════════════════════════════
+   COUNTER ROW (below marquee)
+══════════════════════════════════════════ */
+.countRow {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.countItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.countNum {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--gold), var(--gold3), var(--gold2), var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.countLbl {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .25em;
+  color: rgba(248,248,248,.38);
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .skills { padding: 80px 0; }
+  .pill { font-size: 11px; padding: 12px 22px; }
+  .countRow { gap: 32px; }
 }

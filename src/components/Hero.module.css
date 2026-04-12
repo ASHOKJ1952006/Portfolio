@@ -1,4 +1,6 @@
-───────────────── HERO SECTION ─────────────────
+/* ══════════════════════════════════════════
+   HERO SECTION
+══════════════════════════════════════════ */
 .hero {
   position: relative;
   z-index: 10;
@@ -9,40 +11,47 @@
   overflow: hidden;
 }
 
-/* GRID BACKGROUND */
+/* ── Subtle grid ── */
 .grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(212,168,83,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212,168,83,.03) 1px, transparent 1px);
-  background-size: 80px 80px;
+    linear-gradient(rgba(212,168,83,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,168,83,.025) 1px, transparent 1px);
+  background-size: 90px 90px;
   pointer-events: none;
 }
 
-/* GLOW EFFECT */
+/* ── Left ambient glow ── */
 .glow {
   position: absolute;
-  left: -10%;
-  top: 50%;
+  left: -5%;
+  top: 100%;
   transform: translateY(-50%);
-  width: 700px;
-  height: 700px;
+  width: 650px;
+  height: 650px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212,168,83,.10) 0%, rgba(26,108,245,.06) 40%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(212,168,83,.13) 0%,
+    rgba(26,108,245,.07) 45%,
+    transparent 70%
+  );
   pointer-events: none;
-  filter: blur(40px);
+  filter: blur(60px);
 }
 
-/* ───────────────── LAYOUT ───────────────── */
+/* ══════════════════════════════════════════
+   LAYOUT — two column
+══════════════════════════════════════════ */
 .content {
   position: relative;
   z-index: 2;
-  padding-top: 120px;
+  padding-top: 110px;
   padding-bottom: 80px;
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 60px;
+  grid-template-columns: 1fr 380px;
+  gap: 48px;
   align-items: center;
   width: 100%;
   max-width: 1200px;
@@ -51,37 +60,50 @@
   padding-right: 60px;
 }
 
-/* ───────────────── LEFT SIDE ───────────────── */
+/* ══════════════════════════════════════════
+   LEFT SIDE
+══════════════════════════════════════════ */
+.left {
+  /* frosted glass panel so text lifts off the particle bg */
+  background: rgba(3,7,18,0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212,168,83,0.08);
+  border-radius: 4px;
+  padding: 48px 52px 44px;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.02),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
 
-
+/* ── Eyebrow tag ── */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.3em;
+  font-size: 10px;
+  letter-spacing: 0.32em;
   color: var(--gold);
   text-transform: uppercase;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
   display: flex;
   align-items: center;
   gap: 12px;
   opacity: 0;
   animation: riseUp 0.7s 0.3s forwards;
 }
-
 .eyebrow::before {
   content: '';
-  width: 28px;
+  width: 100px;
   height: 1px;
   background: var(--gold);
   flex-shrink: 0;
 }
 
+/* ── Name ── */
 .name {
-  font-size: clamp(64px, 8vw, 112px);
+  font-size: clamp(52px, 6.5vw, 88px);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.03em;
-  margin-bottom: 0;
   opacity: 0;
   animation: riseUp 0.9s 0.5s forwards;
 }
@@ -89,55 +111,64 @@
 .line1 {
   display: block;
   color: #ffffff;
-  text-shadow: 0 0 80px rgba(255,255,255,0.15);
+  text-shadow:
+    0 2px 20px rgba(255,255,255,0.12),
+    0 0 80px rgba(255,255,255,0.06);
 }
 
 .line2 {
   display: block;
+  /* gold outline — clearly visible on dark */
   -webkit-text-stroke: 2px var(--gold);
   color: transparent;
-  filter: drop-shadow(0 0 20px rgba(212,168,83,0.4));
+  /* soft glow to make outline pop */
+  filter: drop-shadow(0 0 16px rgba(212,168,83,0.55))
+          drop-shadow(0 0 40px rgba(212,168,83,0.2));
 }
 
+/* ── Role subtitle ── */
 .role {
-  font-size: 12px;
-  letter-spacing: 0.25em;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
   color: var(--gold);
   text-transform: uppercase;
-  margin-top: 32px;
-  font-family: var(--font-mono);
+  margin-top: 50px;
   opacity: 0;
   animation: riseUp 0.8s 0.75s forwards;
 }
 
+/* ── Description ── */
 .desc {
-  font-size: 15px;
-  color: rgba(248,248,248,0.65);
-  line-height: 1.9;
-  margin-top: 20px;
-  max-width: 500px;
+  font-size: 14.5px;
+  color: rgba(248,248,248,0.72);
+  line-height: 1.85;
+  margin-top: 18px;
+  max-width: 480px;
   font-weight: 400;
   opacity: 0;
   animation: riseUp 0.8s 0.9s forwards;
 }
 
-/* BUTTONS */
+/* ── CTA Buttons ── */
 .btns {
   display: flex;
-  gap: 16px;
-  margin-top: 44px;
+  gap: 14px;
+  margin-top: 40px;
   flex-wrap: wrap;
   opacity: 0;
   animation: riseUp 0.8s 1.05s forwards;
 }
 
-/* ───────────────── STATS ───────────────── */
+/* ══════════════════════════════════════════
+   STATS BAR
+══════════════════════════════════════════ */
 .stats {
   display: flex;
   gap: 0;
-  margin-top: 60px;
-  padding-top: 40px;
-  border-top: 1px solid rgba(212,168,83,0.15);
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(212,168,83,0.14);
   flex-wrap: wrap;
   opacity: 0;
   animation: riseUp 0.8s 1.2s forwards;
@@ -145,12 +176,11 @@
 
 .stat {
   flex: 1;
-  min-width: 100px;
-  padding-right: 28px;
+  min-width: 90px;
+  padding-right: 24px;
   border-right: 1px solid rgba(212,168,83,0.1);
-  margin-right: 28px;
+  margin-right: 24px;
 }
-
 .stat:last-child {
   border-right: none;
   margin-right: 0;
@@ -158,26 +188,28 @@
 }
 
 .statVal {
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 800;
   line-height: 1;
   background: linear-gradient(90deg, var(--gold), var(--gold3), var(--gold2), var(--gold));
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
   animation: shimmer 4s linear infinite;
 }
-
 .statLbl {
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: rgba(248,248,248,0.4);
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.22em;
+  color: rgba(248,248,248,0.38);
   text-transform: uppercase;
   margin-top: 6px;
-  font-family: var(--font-mono);
 }
 
-/* ───────────────── RIGHT SIDE ───────────────── */
+/* ══════════════════════════════════════════
+   RIGHT SIDE — Badge card
+══════════════════════════════════════════ */
 .right {
   position: relative;
   display: flex;
@@ -189,172 +221,239 @@
 
 .badgeCard {
   position: relative;
-  width: 340px;
-  height: 340px;
+  width: 300px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* OUTER RING */
+/* Spinning conic border ring */
 .badgeCard::before {
   content: '';
   position: absolute;
   inset: -2px;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0%, rgba(212,168,83,0.5) 25%, transparent 50%, rgba(26,108,245,0.4) 75%, transparent 100%);
-  animation: spin 6s linear infinite;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(212,168,83,0.6) 20%,
+    transparent 40%,
+    rgba(26,108,245,0.5) 65%,
+    transparent 80%
+  );
+  animation: spin 5s linear infinite;
   mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #fff calc(100% - 1px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #fff calc(100% - 1px));
 }
 
-/* INNER BADGE */
+/* Frosted glass disk */
 .badgeInner {
   position: relative;
-  width: 280px;
-  height: 280px;
+  z-index: 2;
+  width: 250px;
+  height: 250px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(212,168,83,.12), rgba(26,108,245,.06) 60%, rgba(3,7,18,.8));
-  border: 1px solid rgba(212,168,83,0.2);
+  background:
+    radial-gradient(circle at 30% 30%, rgba(212,168,83,.18) 0%, transparent 55%),
+    rgba(3,7,18,0.82);
+  border: 1px solid rgba(212,168,83,0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 0 50px rgba(212,168,83,0.1),
+    0 0 100px rgba(26,108,245,0.07),
+    inset 0 1px 0 rgba(255,255,255,0.06);
 }
 
+/* Initials */
 .badgeInitials {
-  font-size: 64px;
+  font-family: var(--font-display);
+  font-size: 58px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--gold), var(--gold3), var(--gold2));
+  line-height: 1;
+  background: linear-gradient(140deg, var(--gold) 0%, var(--gold3) 50%, var(--gold2) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(212,168,83,0.6));
 }
 
 .badgeDivider {
-  width: 40px;
+  width: 44px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 2px 0;
 }
 
 .badgeRole {
-  font-size: 9px;
-  letter-spacing: 0.35em;
-  color: rgba(212,168,83,0.6);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.38em;
+  color: rgba(212,168,83,0.7);
   text-transform: uppercase;
 }
 
 .badgeStack {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 8px;
+  margin-top: 10px;
+  padding: 0 20px;
 }
 
 .badgePill {
-  font-size: 7px;
-  color: rgba(248,248,248,0.5);
-  padding: 4px 8px;
-  border: 1px solid rgba(255,255,255,0.08);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  letter-spacing: 0.1em;
+  color: rgba(248,248,248,0.55);
+  padding: 3px 7px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  background: rgba(255,255,255,0.04);
 }
 
-/* ORBITS */
+/* ── Orbiting dot rings ── */
 .orbit {
   position: absolute;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  border-radius: 50%;
   animation: spin 8s linear infinite;
+  pointer-events: none;
 }
-
 .orbitDot {
   position: absolute;
   top: -4px;
   left: 50%;
+  transform: translateX(-50%);
   width: 8px;
   height: 8px;
-  background: var(--gold);
   border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 14px 3px rgba(212,168,83,0.7);
 }
 
 .orbit2 {
   position: absolute;
   width: 320px;
   height: 320px;
-  border: 1px dashed rgba(212,168,83,0.1);
-  animation: spin 20s linear infinite reverse;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(212,168,83,0.15);
+  animation: spin 22s linear infinite reverse;
+  pointer-events: none;
 }
-
 .orbitDot2 {
   position: absolute;
   bottom: -3px;
   left: 50%;
-  width: 6px;
-  height: 6px;
-  background: var(--blue);
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 12px 3px rgba(26,108,245,0.7);
 }
 
-/* SCROLL */
+/* ══════════════════════════════════════════
+   SCROLL INDICATOR
+══════════════════════════════════════════ */
 .scroll {
   position: absolute;
-  bottom: 40px;
+  bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   opacity: 0;
   animation: fadeIn 1s 1.8s forwards;
 }
-
 .scrollLine {
   width: 1px;
   height: 50px;
   background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
 }
 
-/* ───────────────── ANIMATIONS ───────────────── */
-@keyframes riseUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes shimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
-}
-
-/* ───────────────── RESPONSIVE ───────────────── */
-@media (max-width: 900px) {
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 960px) {
   .content {
     grid-template-columns: 1fr;
     padding-left: 24px;
     padding-right: 24px;
+    gap: 0;
   }
+  .right { display: none; }
+  .left  { padding: 36px 28px; }
+  .name  { font-size: clamp(46px, 12vw, 80px); }
+  .stats { gap: 0; }
+}
 
-  .right {
-    display: none;
+@media (max-width: 480px) {
+  .left { padding: 28px 20px; }
+  .name { font-size: clamp(40px, 14vw, 64px); }
+  .statVal { font-size: 26px; }
+  .desc { font-size: 13.5px; }
+}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes riseUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
   }
-
-  .name {
-    font-size: clamp(56px, 14vw, 90px);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (max-width: 600px) {
-  .desc {
-    font-size: 14px;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
   }
+  to {
+    opacity: 1;
+  }
+}
 
-  .statVal {
-    font-size: 28px;
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    background-position: 200% center;
+  }
+  50% {
+    background-position: -200% center;
+  }
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
   }
 }

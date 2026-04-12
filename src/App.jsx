@@ -35,8 +35,8 @@ export default function App() {
         <Experience />
         <Projects />
         <Education />
-        <Achievements />
         <Certifications />
+        <Achievements />
         <Contact />
       </main>
     </>

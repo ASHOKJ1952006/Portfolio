@@ -13,7 +13,7 @@ export const personal = {
   linkedin:   'https://linkedin.com/in/ashokjayaraj123',
   portfolio:  'https://ashokk-six.vercel.app',
   location:   'Tamil Nadu, India',
-  cgpa:       '7.89',
+  cgpa:       '7.8',
   // Replace with your actual photo path after adding it to src/assets/
   photo:      "/src/assets/image.jpg", // e.g. '/src/assets/ashok.jpg'
   bio: [
@@ -33,7 +33,7 @@ export const stats = [
   { value: 4,    suffix: '+', decimals: 0, label: 'Projects Built' },
   { value: 5,    suffix: '+', decimals: 0, label: 'Hackathon Awards' },
   { value: 2,    suffix: '',  decimals: 0, label: 'Certifications' },
-  { value: 7.89, suffix: '',  decimals: 2, label: 'CGPA' },
+  { value: 7.8, suffix: '',  decimals: 1, label: 'CGPA' },
 ]
 
 export const skills = {
@@ -67,6 +67,15 @@ export const skills = {
 
 export const experience = [
   {
+  company: 'ThoughtsCrest Software Solutions',
+  role:    'Software Developer Intern',
+  period:  'May-26 To Apr-27',
+  points: [
+    'Contributing to the development of web and mobile applications for banking and fintech domain.',
+    'Collaborating with the team on full-stack development, including front-end interfaces, back-end logic, and database management.',
+  ],
+},
+  {
     company: 'CubeAI Solutions',
     role:    'Full Stack Developer',
     period:  'Dec-25 To Feb-26',
@@ -91,37 +100,62 @@ export const projects = [
     number:  '01',
     name:    'Grocery Delivery Website',
     period:  'May 2025',
+    status:  'Live',
     desc:    'Full-stack grocery delivery app with product browse, cart, and checkout. Implemented responsive UI and order flow using React hooks and REST APIs for product/catalog management.',
     tech:    ['MongoDB', 'Express', 'React.js', 'Node.js'],
     link:    'https://github.com/ASHOKJ1952006/Grocessory-delivery-website',
-    gradient:'linear-gradient(135deg, #0a1520, #0d2035)',
+    // ✏️  Replace these 4 URLs with your own screenshots (add to src/assets/ and use import paths)
+    images: [
+      'https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&q=80',
+      'https://images.unsplash.com/photo-1601598851547-4302969d0614?w=800&q=80',
+      'https://images.unsplash.com/photo-1553546895-531931aa1aa8?w=800&q=80',
+      'https://images.unsplash.com/photo-1506617564039-2f3b650b7010?w=800&q=80',
+    ],
   },
   {
     number:  '02',
     name:    'E-Learning Platform',
     period:  'Nov 2025',
+    status:  'In Dev',
     desc:    'Full-stack LMS with authentication, course management, progress tracking, and recommendations. Integrated forums, study groups, mentorship booking, job board, and chatbot assistant.',
     tech:    ['MongoDB', 'Express', 'React.js', 'Node.js'],
     link:    'https://github.com/ASHOKJ1952006/windsurf',
-    gradient:'linear-gradient(135deg, #120a1e, #1a0d2e)',
+    images: [
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80',
+      'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80',
+      'https://images.unsplash.com/photo-1581726707445-75cbe4efc586?w=800&q=80',
+      'https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=800&q=80',
+    ],
   },
   {
     number:  '03',
     name:    'KEC Student Portal',
     period:  'Feb 2025',
+    status:  'Design',
     desc:    'Designed portal UI in Figma covering fees, materials, and timetable flows. Produced a complete component library and user flows to guide full implementation.',
     tech:    ['UI/UX', 'Figma', 'Component Library'],
     link:    null,
-    gradient:'linear-gradient(135deg, #0a1a10, #0d2518)',
+    images: [
+      'https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=800&q=80',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
+      'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&q=80',
+      'https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=800&q=80',
+    ],
   },
   {
     number:  '04',
     name:    'Seva Track — Civic Complaint',
     period:  'Sep 2025',
+    status:  'Live',
     desc:    'Bilingual citizen portal (Hindi/English) with role-based dashboards (Ward/Dept/Field/Admin), issue reporting, photo upload, location tagging, live stats, and real-time notifications.',
     tech:    ['React', 'Tailwind CSS', 'React Router'],
     link:    'https://github.com/Bharani-dharan-k/civic-main',
-    gradient:'linear-gradient(135deg, #1a100a, #2a1408)',
+    images: [
+      'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80',
+      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80',
+      'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80',
+      'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80',
+    ],
   },
 ]
 
@@ -130,8 +164,8 @@ export const education = [
     icon:    '🎓',
     degree:  'BE · Computer Science & Engineering',
     school:  'Kongu Engineering College, Erode',
-    detail:  '2023 — 2027 · Anna University',
-    grade:   'CGPA: 7.89',
+    detail:  '2023 — 2027 · ',
+    grade:   'CGPA: 7.8',
   },
   {
     icon:    '📚',

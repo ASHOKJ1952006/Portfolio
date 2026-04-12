@@ -1,14 +1,17 @@
+/* ══════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════ */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 9999;
-  padding: 28px 60px;
+  padding: 22px 60px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: background 0.4s, padding 0.4s;
+  transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
 }
 
 .nav::after {
@@ -23,56 +26,99 @@
   transition: opacity 0.4s;
 }
 
+/* Scrolled state — frosted bg */
 .scrolled {
-  background: rgba(3, 7, 18, 0.92);
+  background: rgba(3, 7, 18, 0.88);
   backdrop-filter: blur(20px);
-  padding: 16px 60px;
+  -webkit-backdrop-filter: blur(20px);
+  padding: 14px 60px;
+  box-shadow: 0 1px 0 rgba(212,168,83,0.1);
 }
-
 .scrolled::after { opacity: 1; }
 
+/* ── Logo ── */
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.2em;
+  font-size: 12px;
+  letter-spacing: 0.22em;
   color: var(--gold);
   text-decoration: none;
   cursor: none;
+  flex-shrink: 0;
 }
 
+.logoImg {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 1px solid rgba(212,168,83,0.25);
+}
+
+/* ── Nav links ── */
 .menu {
   display: flex;
-  gap: 36px;
+  gap: 32px;
   list-style: none;
 }
 
 .link {
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--white);
+  color: rgba(248,248,248,0.88);
   text-decoration: none;
-  transition: color 0.3s;
-  font-weight: 600;
+  transition: color 0.25s;
+  font-weight: 500;
   cursor: none;
+  position: relative;
+}
+
+/* Underline hover effect */
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 .link:hover { color: var(--gold); }
+.link:hover::after { transform: scaleX(1); }
 
+/* ── Hire Me button ── */
 .hire {
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  padding: 10px 22px;
-  border: 1px solid rgba(212,168,83,0.4);
+  padding: 9px 20px;
+  border: 1px solid rgba(212,168,83,0.45);
   color: var(--gold);
   text-decoration: none;
   transition: all 0.3s;
   cursor: none;
+  flex-shrink: 0;
 }
-.hire:hover { background: var(--gold); color: #000; }
+.hire:hover {
+  background: var(--gold);
+  color: #000;
+  box-shadow: 0 0 20px rgba(212,168,83,0.3);
+}
 
+/* ── Mobile ── */
 @media (max-width: 768px) {
-  .nav, .scrolled { padding: 20px 24px; }
-  .menu { display: none; }
+  .nav,
+  .scrolled   { padding: 16px 24px; }
+  .menu       { display: none; }
   .nav::after { left: 24px; right: 24px; }
+  .hire       { display: none; }
 }

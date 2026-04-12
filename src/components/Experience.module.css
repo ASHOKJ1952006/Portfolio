@@ -37,7 +37,7 @@
 
 .year {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: .2em;
   color: var(--gold);
   text-transform: uppercase;
@@ -68,8 +68,8 @@
 }
 
 .points li {
-  font-size: 14px;
-  color: var(--dim);
+  font-size: 20px;
+  /* color: var(--dim); */
   padding-left: 20px;
   position: relative;
   line-height: 1.8;

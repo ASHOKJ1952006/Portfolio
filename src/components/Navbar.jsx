@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { personal } from '../data/portfolioData'
 import styles from './Navbar.module.css'
-
+import circle from '../assets/coat.png'
 const links = [
   { href: '#about',          label: 'About'    },
   { href: '#skills',         label: 'Skills'   },
@@ -23,7 +23,10 @@ export default function Navbar() {
 
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
-      <a href="#hero" className={styles.logo}>AJ_DEV</a>
+      <a href="/" className={styles.logo}>
+  <img src={circle} alt="logo" className={styles.logoImg} />
+  
+</a>
 
       <ul className={styles.menu}>
         {links.map((l) => (
@@ -33,9 +36,9 @@ export default function Navbar() {
         ))}
       </ul>
 
-      <a href={`mailto:${personal.email}`} className={styles.hire}>
+      {/* <a href={`mailto:${personal.email}`} className={styles.hire}>
         Hire Me
-      </a>
+      </a> */}
     </nav>
   )
 }
