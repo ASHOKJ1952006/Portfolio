@@ -82,3 +82,26 @@
   .grid      { grid-template-columns: 1fr; }
   .card      { padding: 36px 28px; }
 }
+
+@media (max-width: 600px) {
+  .education { padding: 60px 0; }
+  .card {
+    padding: 32px 24px;
+    gap: 16px;
+  }
+  .degree { font-size: 18px; margin-bottom: 8px; }
+  .school { font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .education { padding: 50px 0; }
+  .card {
+    padding: 24px 16px;
+    border-radius: 2px;
+  }
+  .icon { font-size: 32px; margin-bottom: 16px; }
+  .degree { font-size: 16px; margin-bottom: 6px; }
+  .school { font-size: 11px; }
+  .detail { font-size: 10px; margin-bottom: 16px; }
+  .grade { font-size: 10px; padding: 6px 14px; }
+}

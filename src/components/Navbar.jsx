@@ -24,9 +24,9 @@ export default function Navbar() {
   return (
     <nav className={`${styles.nav} ${scrolled ? styles.scrolled : ''}`}>
       <a href="/" className={styles.logo}>
-  <img src={circle} alt="logo" className={styles.logoImg} />
-  
-</a>
+        <img src={circle} alt="logo" className={styles.logoImg} />
+        <span>{personal.initials}</span>
+      </a>
 
       <ul className={styles.menu}>
         {links.map((l) => (

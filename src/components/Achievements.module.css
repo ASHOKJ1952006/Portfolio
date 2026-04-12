@@ -59,3 +59,24 @@
   .achievements { padding: 80px 0; }
   .grid         { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 600px) {
+  .achievements { padding: 60px 0; }
+  .card {
+    padding: 28px 24px;
+    border-radius: 2px;
+  }
+  .place { font-size: 42px; margin-bottom: 6px; }
+  .badge { font-size: 8px; padding: 3px 10px; }
+  .event { font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  .achievements { padding: 50px 0; }
+  .card {
+    padding: 20px 16px;
+  }
+  .place { font-size: 36px; }
+  .badge { font-size: 7px; padding: 2px 8px; margin-bottom: 10px; }
+  .event { font-size: 12px; line-height: 1.4; }
+}

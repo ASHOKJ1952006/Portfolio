@@ -205,6 +205,26 @@
 ══════════════════════════════════════════ */
 @media (max-width: 768px) {
   .skills { padding: 80px 0; }
-  .pill { font-size: 11px; padding: 12px 22px; }
+  .marqueeBackdrop {
+    padding: 30px 0;
+    margin-top: 12px;
+  }
+  .marqueeBackdrop::before,
+  .marqueeBackdrop::after {
+    width: 100px;
+  }
+  .pill { font-size: 11px; padding: 12px 22px; margin-right: 8px; }
   .countRow { gap: 32px; }
+}
+
+@media (max-width: 480px) {
+  .skills { padding: 60px 0; }
+  .marqueeBackdrop {
+    padding: 24px 0;
+  }
+  .pill {
+    font-size: 10px;
+    padding: 10px 18px;
+    margin-right: 6px;
+  }
 }

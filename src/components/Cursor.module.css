@@ -22,3 +22,14 @@
   transform: translate(-50%, -50%);
   transition: width 0.2s, height 0.2s, border-color 0.2s;
 }
+
+/* ── Mobile: Hide custom cursor ── */
+@media (max-width: 768px) {
+  .dot {
+    display: none;
+  }
+  
+  .ring {
+    display: none;
+  }
+}

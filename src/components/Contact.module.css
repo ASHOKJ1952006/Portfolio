@@ -109,3 +109,22 @@
   .heading      { font-size: clamp(44px, 12vw, 72px); }
   .footerInner  { flex-direction: column; gap: 12px; text-align: center; }
 }
+
+@media (max-width: 600px) {
+  .contact { padding: 60px 0 0; }
+  .heading { font-size: clamp(32px, 10vw, 56px); }
+  .sub { padding: 0 16px; margin-bottom: 40px; font-size: 14px; }
+  .links { gap: 10px; margin-bottom: 60px; }
+  .links { flex-direction: column; }
+  .link { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .contact      { padding: 50px 0 0; }
+  .heading      { font-size: clamp(28px, 14vw, 44px); line-height: 1; }
+  .sub { font-size: 13px; margin-bottom: 32px; }
+  .links { margin-bottom: 48px; }
+  .link { padding: 14px 20px; font-size: 11px; }
+  .footer { padding: 20px 0; }
+  .ft { font-size: 9px; }
+}

@@ -401,11 +401,35 @@
   .stats { gap: 0; }
 }
 
+@media (max-width: 600px) {
+  .content {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 80px;
+    gap: 0;
+  }
+  .left {
+    padding: 32px 24px;
+    border-radius: 2px;
+  }
+  .name { font-size: clamp(38px, 12vw, 60px); }
+  .desc { font-size: 14px; line-height: 1.7; }
+  .stat { min-width: 70px; padding-right: 16px; margin-right: 16px; }
+}
+
 @media (max-width: 480px) {
+  .content {
+    padding-top: 70px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
   .left { padding: 28px 20px; }
-  .name { font-size: clamp(40px, 14vw, 64px); }
-  .statVal { font-size: 26px; }
-  .desc { font-size: 13.5px; }
+  .name { font-size: clamp(32px, 14vw, 52px); }
+  .statVal { font-size: 24px; }
+  .desc { font-size: 13px; }
+  .eyebrow { font-size: 9px; }
+  .btns { gap: 10px; }
+  .role { margin-top: 32px; font-size: 10px; }
 }
 
 /* ══════════════════════════════════════════
