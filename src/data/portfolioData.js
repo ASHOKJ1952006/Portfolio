@@ -7,7 +7,7 @@ export const personal = {
   initials:   'AJ',
   role:       'Software Developer · CSE Student · Builder',
   tagline:    'Full Stack Developer · UI/UX · Hackathon Champion',
-  email:      'ashokj23cse@kongu.edu',
+  email:      'ashokj.23cse@kongu.edu',
   phone:      '+91 93456 67718',
   github:     'https://github.com/ASHOKJ1952006',
   linkedin:   'https://linkedin.com/in/ashokjayaraj123',
