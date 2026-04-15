@@ -10,7 +10,7 @@ export const personal = {
   email:      'ashokj.23cse@kongu.edu',
   phone:      '+91 93456 67718',
   github:     'https://github.com/ASHOKJ1952006',
-  linkedin:   'https://linkedin.com/in/ashokjayaraj123',
+  linkedin:   'www.linkedin.com/in/ashok-jayaraj123',
   portfolio:  'https://ashokk-six.vercel.app',
   location:   'Tamil Nadu, India',
   cgpa:       '7.8',
