@@ -53,28 +53,31 @@ export const skills = {
   ],
   row2: [
     { name: 'HTML · CSS',         hot: false },
+    { name: 'Core Banking',              hot: true },
     { name: 'Bootstrap',          hot: false },
     { name: 'Adobe Illustrator',  hot: false },
     { name: 'Canva',              hot: false },
+    { name: 'Fintech',              hot: true },
     { name: 'Problem Solving',    hot: true  },
     { name: 'Design Thinking',    hot: true  },
     { name: 'Git',                hot: false },
     { name: 'MERN Stack',         hot: true  },
     { name: 'Java Full-Stack',    hot: false },
+    
     { name: 'UI/UX Design',       hot: true  },
   ],
 }
 
 export const experience = [
   {
-  company: 'ThoughtsCrest Software Solutions',
-  role:    'Software Developer Intern',
-  period:  'May-26 To Apr-27',
-  points: [
-    'Contributing to the development of web and mobile applications for banking and fintech domain.',
-    'Collaborating with the team on full-stack development, including front-end interfaces, back-end logic, and database management.',
-  ],
-},
+    company: 'V Thangavel & Sons Pvt Ltd',
+    role:    'Front-end Developer & Designer — Young India Chatcop',
+    period:  'Project',
+    points: [
+      'Designed and developed responsive, user-friendly website interfaces using HTML, CSS, JavaScript, and modern frontend frameworks.',
+      'Ensured cross-browser compatibility and mobile responsiveness for optimal user experience.',
+    ],
+  },
   {
     company: 'CubeAI Solutions',
     role:    'Full Stack Developer',
@@ -85,14 +88,14 @@ export const experience = [
     ],
   },
   {
-    company: 'V Thangavel & Sons Pvt Ltd',
-    role:    'Front-end Developer & Designer — Young India Chatcop',
-    period:  'Project',
-    points: [
-      'Designed and developed responsive, user-friendly website interfaces using HTML, CSS, JavaScript, and modern frontend frameworks.',
-      'Ensured cross-browser compatibility and mobile responsiveness for optimal user experience.',
-    ],
-  },
+  company: 'ThoughtsCrest Software Solutions',
+  role:    'Intern Associate Consultant',
+  period:  'May-26 To Apr-27',
+  points: [
+    'Contributing to the development of fintech and banking applications, focusing on secure transaction processing, customer-centric digital solutions, and financial workflows.',
+    'Assisting in the design, testing, and implementation of banking software features while ensuring reliability, performance, and compliance with industry standards.',
+  ],
+}
 ]
 
 export const projects = [
